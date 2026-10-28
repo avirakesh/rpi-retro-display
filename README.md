@@ -7,7 +7,7 @@ Raspberry Pi and a 32x64 LED Matrix.
 ## Disclaimer
 
 This project is **not** affiliated or endorsed by [TidByt Inc](https://tidbyt.com/). This is one
-person's attempt to use the excellent [Pixlet SDK](https://github.com/tidbyt/pixlet) to create
+person's attempt to use the excellent [Pixlet SDK](https://github.com/tronbyt/pixlet) to create
 a TidByt&copy; clone.
 
 ## Setting Things Up
@@ -53,17 +53,31 @@ _Make sure you can run the python samples from the tutorial before proceeding._
     They should both be bundled by default with Raspbian. In case they are not, make sure they are
     both installed and their binaries present in `PATH`.
 
-1. Install [pixlet](https://github.com/tidbyt/pixlet)
+1. Install [pixlet](https://github.com/tronbyt/pixlet)
 
-    Pixlet has prebuilt `linux_arm64` binaries that can be used with RPi 4. For RPi 3/Zero, `pixlet`
-    needs to be [built from source](https://github.com/tidbyt/pixlet/blob/main/docs/BUILD.md).
+    NOTE: The original [tidbyt/pixlet](https://github.com/tidbyt/pixlet) repo is no longer
+    maintained. Use the actively maintained
+    [tronbyt/pixlet](https://github.com/tronbyt/pixlet) fork instead.
+
+    Pixlet has prebuilt `linux-arm64` binaries that can be used with RPi 3B+/4/5 running a
+    64-bit OS. For 32-bit systems, `pixlet` needs to be
+    [built from source](https://github.com/tronbyt/pixlet/blob/main/docs/BUILD.md).
+
+    For example, to install the latest release (v0.55.0):
+
+    ```console
+    $ cd /tmp
+    $ wget https://github.com/tronbyt/pixlet/releases/download/v0.55.0/pixlet_v0.55.0_linux-arm64.tar.gz
+    $ tar -xzf pixlet_v0.55.0_linux-arm64.tar.gz
+    $ sudo install pixlet /usr/local/bin/pixlet
+    ```
 
     Make sure the downloaded/built `pixlet` binary is in `PATH`.
 
     Try rendering a sample applet before continuining.
 
     ```console
-    $ pixlet render --gif path/to/sample_applet.star
+    $ pixlet render --format gif path/to/sample_applet.star
     ```
 
 2. Download this repo
@@ -225,7 +239,7 @@ honored if multiple applets are present.
 `schema_vals` deserves its own section because it is a little complicated to set up.
 
 To support user configuration, the pixlet SDK has a concept of
-[`schema`](https://github.com/tidbyt/pixlet/blob/main/docs/schema/schema.md). Basically, the applets
+[`schema`](https://github.com/tronbyt/pixlet/blob/main/docs/schema/schema.md). Basically, the applets
 are supposed to implement a `get_schema()` method which tells the TidByt&copy; stack what
 options to surface to the users and then supply back to the applet at render time.
 
@@ -268,7 +282,7 @@ The fields have two main things to look out for:
         `schema.Location` is of type "Location". \
         \
         These dictate the type of value we set as the value of the `field-id` in `schema_vals`.
-        The [schema doc](https://github.com/tidbyt/pixlet/blob/main/docs/schema/schema.md) goes
+        The [schema doc](https://github.com/tronbyt/pixlet/blob/main/docs/schema/schema.md) goes
         over all the possible types, and the JSON object that should be used for that type.
 
 With those two things, the `schema_vals` for a schema as described above would look something
