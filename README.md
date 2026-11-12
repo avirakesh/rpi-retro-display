@@ -1,6 +1,6 @@
 # rpi-retro-display
 
-> [!NOTICE]
+> [!IMPORTANT]
 > This repository is now archived. TidByt (and the associated stack) has [gone
 > kaput](https://modal.com/blog/tidbyt-is-joining-modal). Thankfully, the awesome people
 > over at [Tronbyt](https://github.com/tronbyt) have picked up the mantle.
