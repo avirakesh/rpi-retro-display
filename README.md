@@ -1,5 +1,18 @@
 # rpi-retro-display
 
+> [!NOTICE]
+> This repository is now archived. TidByt (and the associated stack) has [gone
+> kaput](https://modal.com/blog/tidbyt-is-joining-modal). Thankfully, the awesome people
+> over at [Tronbyt](https://github.com/tronbyt) have picked up the mantle.
+>
+> The local [Tronbyt server](https://github.com/tronbyt/tronberry) and
+> [Tronberry](https://github.com/tronbyt/tronberry), the Raspberry Pi based display,
+> is a complete replacement of this project with much better UX around automation.
+>
+> For dynamic brightness control, look into the
+> [Update Device](https://github.com/tronbyt/server/blob/main/API.md#update-device)
+> section of the API.
+
 A Simple program to create a [TidByt&copy;](https://tidbyt.com/) like retro display using a
 Raspberry Pi and a 32x64 LED Matrix.
 
